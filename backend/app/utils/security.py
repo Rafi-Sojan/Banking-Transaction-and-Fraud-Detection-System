@@ -2,9 +2,6 @@
 
 from __future__ import annotations
 
-import base64
-import hashlib
-import hmac
 import os
 from datetime import datetime, timedelta, timezone
 from typing import Any, Callable
@@ -15,45 +12,9 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
 from app.config import get_settings
 from app.api.dependencies import get_db
+from app.utils.password_hashing import hash_password, verify_password
 
 _bearer = HTTPBearer(auto_error=False)
-_SCRYPT_N = 16384
-_SCRYPT_R = 8
-_SCRYPT_P = 1
-
-
-def hash_password(password: str) -> str:
-    salt = os.urandom(16)
-    digest = hashlib.scrypt(
-        password.encode("utf-8"),
-        salt=salt,
-        n=_SCRYPT_N,
-        r=_SCRYPT_R,
-        p=_SCRYPT_P,
-    )
-    encode = lambda value: base64.urlsafe_b64encode(value).decode("ascii")
-    return f"scrypt${_SCRYPT_N}${_SCRYPT_R}${_SCRYPT_P}${encode(salt)}${encode(digest)}"
-
-
-def verify_password(password: str, encoded: str) -> bool:
-    try:
-        algorithm, n, r, p, salt_encoded, digest_encoded = encoded.split("$", 5)
-        if algorithm != "scrypt":
-            return False
-        salt = base64.urlsafe_b64decode(salt_encoded.encode("ascii"))
-        expected = base64.urlsafe_b64decode(digest_encoded.encode("ascii"))
-        actual = hashlib.scrypt(
-            password.encode("utf-8"),
-            salt=salt,
-            n=int(n),
-            r=int(r),
-            p=int(p),
-        )
-        return hmac.compare_digest(actual, expected)
-    except (ValueError, TypeError):
-        return False
-
-
 def create_access_token(user: dict[str, Any]) -> tuple[str, int]:
     settings = get_settings()
     expires_in = settings.jwt_expiry_minutes * 60

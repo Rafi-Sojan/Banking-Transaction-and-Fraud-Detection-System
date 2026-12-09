@@ -28,7 +28,8 @@ export default function Login({ onLogin }) {
         <h1>Sign in to fraud operations</h1>
         <p className="muted">Review synthetic transactions, alerts, and investigations through the FastAPI backend.</p>
         <form onSubmit={submit} className="stack-form">
-          <label>Username<input required value={username} onChange={(event) => setUsername(event.target.value)} autoComplete="username" /></label>
+          <label>Username<input required value={username} onChange={(event) => setUsername(event.target.value)} autoComplete="username" autoCapitalize="none" autoCorrect="off" spellCheck={false} /></label>
+          <p className="muted">Use your provisioned username, not an email address.</p>
           <label>Password<input required type="password" value={password} onChange={(event) => setPassword(event.target.value)} autoComplete="current-password" /></label>
           {error && <div className="error-banner">{error}</div>}
           <button className="button primary full-width" disabled={busy}>{busy ? "Signing in…" : "Sign in"}</button>

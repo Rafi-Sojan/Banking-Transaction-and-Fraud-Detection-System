@@ -1,6 +1,33 @@
 const API_BASE = import.meta.env.VITE_API_BASE_URL || "http://localhost:8000/api/v1";
 const SESSION_KEY = "banking_fraud_session";
 
+function formatErrorDetail(detail) {
+  if (typeof detail === "string") return detail;
+  if (Array.isArray(detail)) {
+    return detail
+      .map((item) => {
+        if (typeof item === "string") return item;
+        if (!item || typeof item !== "object") return "";
+        const message = typeof item.msg === "string"
+          ? item.msg
+          : typeof item.message === "string"
+            ? item.message
+            : "";
+        const location = Array.isArray(item.loc)
+          ? item.loc.filter((part) => part !== "body").map(String).join(".")
+          : "";
+        return message ? (location ? `${location}: ${message}` : message) : "";
+      })
+      .filter(Boolean)
+      .join("; ");
+  }
+  if (detail && typeof detail === "object") {
+    if (typeof detail.message === "string") return detail.message;
+    if (typeof detail.msg === "string") return detail.msg;
+  }
+  return "";
+}
+
 export function getSession() {
   try {
     return JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
@@ -25,7 +52,8 @@ async function request(path, options = {}) {
   const body = await response.json().catch(() => ({}));
   if (!response.ok) {
     if (response.status === 401) clearSession();
-    throw new Error(body.detail || `Request failed with status ${response.status}`);
+    const detail = formatErrorDetail(body.detail) || formatErrorDetail(body.message);
+    throw new Error(detail || `Request failed with status ${response.status}`);
   }
   return body;
 }

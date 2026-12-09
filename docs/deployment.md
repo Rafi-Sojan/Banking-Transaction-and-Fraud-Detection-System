@@ -28,7 +28,19 @@ not process real banking transactions.
 
    `database/setup.sql` also inserts synthetic reference and demo records. It
    does not create application login credentials; bootstrap an administrator
-   through the project's controlled database process before signing in.
+   before signing in. From the repository root, run:
+
+   ```powershell
+   Remove-Item Env:DATABASE_URL -ErrorAction SilentlyContinue
+   python scripts\bootstrap_admin.py
+   ```
+
+   The script uses the bundled `psql` client when available, prompts securely
+   for the external database URL if `DATABASE_URL` is unset, and asks for a
+   lowercase username and password. It hashes the password using the same
+   standard-library scrypt format as the backend and refuses to create a
+   second administrator. Use the new username (not an email address) on the
+   sign-in page. Use the rotated database URL and keep both credentials private.
 3. After creating the Vercel frontend, set Render's `CORS_ORIGINS` to its exact
    deployed origin, for example `https://your-project.vercel.app`. For multiple
    allowed origins, use a comma-separated list. Do not include a trailing path.
