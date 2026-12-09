@@ -3,6 +3,7 @@ services:
     name: banking-fraud-api
     runtime: docker
     plan: free
+    region: singapore
     dockerfilePath: ./Dockerfile
     dockerContext: .
     healthCheckPath: /health/live
