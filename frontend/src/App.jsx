@@ -28,8 +28,8 @@ export default function App() {
     transactions: <Transactions user={session.user} />,
     alerts: <FraudAlerts user={session.user} />,
     investigations: <Investigations user={session.user} />,
-    accounts: <Accounts />,
-    customers: <Customers />,
+    accounts: <Accounts role={role} />,
+    customers: <Customers role={role} />,
   }[view] || <Dashboard user={session.user} />;
 
   return (

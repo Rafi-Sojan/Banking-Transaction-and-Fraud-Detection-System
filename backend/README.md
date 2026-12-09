@@ -43,8 +43,8 @@ environment, train a model, and set `ML_ENABLED=true` and `ML_MODEL_PATH`.
 
 - `POST /api/v1/auth/login` and `GET /api/v1/auth/me`
 - `POST /api/v1/auth/users` and `GET /api/v1/auth/users`
-- `GET /api/v1/customers` and `GET /api/v1/customers/{id}`
-- `GET /api/v1/accounts` and `GET /api/v1/accounts/{id}`
+- `GET /api/v1/customers` and `GET /api/v1/customers/{id}`; administrator-only `POST /api/v1/customers`
+- `GET /api/v1/accounts` and `GET /api/v1/accounts/{id}`; administrator-only `POST /api/v1/accounts` and `GET /api/v1/accounts/branches`
 - `POST /api/v1/transactions/transfers`
 - `GET /api/v1/transactions` and `GET /api/v1/transactions/{id}`
 - `POST /api/v1/transactions/{id}/approve`, `/decline`, and `/reverse`

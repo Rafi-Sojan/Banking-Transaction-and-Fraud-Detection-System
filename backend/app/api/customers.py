@@ -1,12 +1,44 @@
 """Customer endpoints."""
 
-from fastapi import APIRouter, Depends, HTTPException
+import psycopg
+from fastapi import APIRouter, Depends, HTTPException, status
+from psycopg.types.json import Json
 
 from app.api.dependencies import get_db
-from app.schemas.customer import CustomerRead
-from app.utils.security import get_current_user
+from app.schemas.customer import CustomerCreate, CustomerRead
+from app.utils.security import get_current_user, require_roles
 
 router = APIRouter(prefix="/customers", tags=["customers"])
+
+
+@router.post("", response_model=CustomerRead, status_code=status.HTTP_201_CREATED)
+def create_customer(
+    request: CustomerCreate,
+    connection=Depends(get_db),
+    actor=Depends(require_roles("administrator")),
+) -> CustomerRead:
+    try:
+        row = connection.execute(
+            """
+            INSERT INTO customer (full_name, email, phone, address)
+            VALUES (%s, %s, %s, %s)
+            RETURNING *
+            """,
+            (request.full_name, request.email, request.phone, request.address),
+        ).fetchone()
+    except psycopg.errors.UniqueViolation as exc:
+        if exc.diag.constraint_name == "uq_customer_email_lower":
+            raise HTTPException(status_code=409, detail="A customer with this email already exists") from exc
+        raise
+
+    connection.execute(
+        """
+        INSERT INTO audit_log (user_id, action, entity_type, entity_id, details)
+        VALUES (%s, 'create_customer', 'customer', %s, %s)
+        """,
+        (actor["user_id"], row["customer_id"], Json({"email": row["email"]})),
+    )
+    return CustomerRead.model_validate(row)
 
 
 @router.get("", response_model=list[CustomerRead])

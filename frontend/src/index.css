@@ -46,6 +46,11 @@ button { cursor: pointer; }
 .section-heading.compact { align-items: center; }
 .section-heading h2 { font-size: 1.5rem; margin-bottom: 0; }
 .section-heading h3 { margin-bottom: 0; }
+.creation-panel { display: grid; gap: 18px; border-left: 4px solid #57d2bb; }
+.creation-panel h3 { margin-bottom: 0; }
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: end; }
+.wide-field { grid-column: 1 / -1; }
+.form-note { margin: 0; font-size: .86rem; }
 .button { border: 0; border-radius: 9px; padding: 10px 15px; font-weight: 700; transition: transform .15s ease, opacity .15s ease; }
 .button:hover:not(:disabled) { transform: translateY(-1px); }
 .button:disabled { opacity: .55; cursor: wait; }
@@ -109,7 +114,8 @@ textarea { min-height: 82px; resize: vertical; }
   .user-menu > span:first-child { display: none; }
 }
 @media (max-width: 620px) {
-  .stat-grid, .transfer-form { grid-template-columns: 1fr; }
+  .stat-grid, .transfer-form, .form-grid { grid-template-columns: 1fr; }
+  .wide-field { grid-column: auto; }
   .topbar { align-items: flex-start; }
   .topbar h1 { font-size: 1rem; }
   .user-menu { gap: 6px; }

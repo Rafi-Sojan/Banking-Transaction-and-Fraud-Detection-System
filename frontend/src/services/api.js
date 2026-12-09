@@ -72,7 +72,16 @@ export async function login(username, password) {
 
 export const api = {
   getAccounts: () => request("/accounts"),
+  createAccount: (payload) => request("/accounts", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  }),
+  getBranches: () => request("/accounts/branches"),
   getCustomers: () => request("/customers"),
+  createCustomer: (payload) => request("/customers", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  }),
   getTransactions: () => request("/transactions"),
   createTransfer: (payload) => request("/transactions/transfers", {
     method: "POST",
