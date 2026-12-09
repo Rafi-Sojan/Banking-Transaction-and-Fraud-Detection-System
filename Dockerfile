@@ -5,7 +5,7 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /src
-COPY cpp/CMakeLists.txt ./cpp/CMakeLists.txt
+COPY cpp/CmakeLists.txt ./cpp/CMakeLists.txt
 COPY cpp/include ./cpp/include
 COPY cpp/src ./cpp/src
 RUN cmake -S cpp -B /tmp/fraud-build \
