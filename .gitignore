@@ -40,14 +40,24 @@ build/
 # Logs
 *.log
 
-# C++ / CMake build files
+# C++ / CMake build outputs
 build/
 cmake-build-*/
 CMakeFiles/
 CMakeCache.txt
+cmake_install.cmake
+CTestTestfile.cmake
+Testing/
 *.o
 *.obj
 *.exe
+*.dll
+*.so
+*.dylib
+*.a
+*.lib
+*.pdb
+*.ilk
 
 # Local database files
 postgres-data/
@@ -60,6 +70,15 @@ tools/
 # Database backups
 *.dump
 *.backup
+
+# Office documents and PDFs
+*.docx
+*.DOCX
+*.pdf
+*.PDF
+
+# Generated report builder scripts
+docs/build_*.py
 
 # VS Code
 .vscode/*

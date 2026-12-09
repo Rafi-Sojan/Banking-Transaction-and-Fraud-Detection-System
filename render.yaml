@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: banking-fraud-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health/live
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: AUTH_REQUIRED
+        value: "true"
+      - key: RATE_LIMIT_ENABLED
+        value: "true"
+      - key: ML_ENABLED
+        value: "false"
+      - key: FRAUD_ENGINE_PATH
+        value: /app/cpp/build/fraud_engine
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false

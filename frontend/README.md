@@ -32,3 +32,10 @@ npm run build
 ```
 
 The frontend workflow runs this build on frontend source or workflow changes.
+
+## Deployment
+
+Vercel should use `frontend` as the project root directory. Set
+`VITE_API_BASE_URL` to the Render backend's `/api/v1` URL, then add the Vercel
+production origin to the backend's `CORS_ORIGINS`. See
+[Deployment](../docs/deployment.md) for the complete setup.

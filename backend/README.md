@@ -83,3 +83,10 @@ writes fail explicitly with HTTP 503 rather than bypassing abuse control.
 
 The backend never treats an unavailable fraud engine as low risk, and MongoDB
 does not become a second source of truth for balances or transaction state.
+
+## Deployment
+
+The root Dockerfile packages the API and builds its C++ engine for Render.
+Configure `DATABASE_URL`, `JWT_SECRET`, and the deployed frontend origin in
+Render; details are in [Deployment](../docs/deployment.md). ML is disabled in
+the deployment configuration until a model artifact is supplied.

@@ -145,6 +145,14 @@ npm run dev
 The client provides dashboard, transfer, transaction, fraud-alert, and
 investigation workflows while keeping ledger and decision logic in the backend.
 
+## Deployment
+
+The deployment setup uses Render for the FastAPI backend and compiled C++ fraud
+engine, and Vercel for the React/Vite frontend. See
+[docs/deployment.md](docs/deployment.md) for the database, environment, CORS,
+and hosting setup steps. The deployment defaults to ML disabled and synthetic
+demo data only.
+
 ## Local backend setup
 
 Create a virtual environment, install the backend dependencies, and start the
