@@ -1,0 +1,7 @@
+model,tn,fp,fn,tp
+Majority-class control,121926,0,1654,0
+Sampled Logistic Regression,110591,11335,479,1175
+Decision Tree (depth 8),80322,41604,322,1332
+Random Forest (80 trees),115543,6383,879,775
+Project Logistic Regression (0.50),108116,13810,397,1257
+Project Logistic Regression (0.49),106548,15378,369,1285

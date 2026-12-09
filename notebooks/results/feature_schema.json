@@ -1,0 +1,63 @@
+{
+  "dataset": "PaySim",
+  "model_name": "paysim-baseline",
+  "model_version": "1.1.0",
+  "raw_training_columns": [
+    "step",
+    "type",
+    "amount",
+    "isFraud"
+  ],
+  "approved_model_features": [
+    "amount",
+    "step",
+    "type"
+  ],
+  "excluded_leakage_or_identifier_columns": [
+    "isFlaggedFraud",
+    "isFraud",
+    "nameDest",
+    "nameOrig",
+    "newbalanceDest",
+    "newbalanceOrig",
+    "oldbalanceDest",
+    "oldbalanceOrg"
+  ],
+  "extracted_model_features": [
+    "numeric__amount",
+    "numeric__step",
+    "categorical__type_CASH_IN",
+    "categorical__type_CASH_OUT",
+    "categorical__type_DEBIT",
+    "categorical__type_PAYMENT",
+    "categorical__type_TRANSFER"
+  ],
+  "one_hot_categories": [
+    [
+      "CASH_IN",
+      "CASH_OUT",
+      "DEBIT",
+      "PAYMENT",
+      "TRANSFER"
+    ]
+  ],
+  "split_rows": {
+    "train": 6010937,
+    "validation": 228103,
+    "test": 123580
+  },
+  "split_step_ranges": {
+    "train": [
+      1,
+      445
+    ],
+    "validation": [
+      446,
+      594
+    ],
+    "test": [
+      595,
+      743
+    ]
+  }
+}

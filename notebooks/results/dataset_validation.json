@@ -1,0 +1,35 @@
+{
+  "input_path": "D:\\AI PROJECTS\\C++\\Banking-Transaction-and-Fraud-Detection-System\\ml\\data\\raw\\PS_20174392719_1491204439457_log.csv",
+  "rows": 6362620,
+  "fraud_rows": 8213,
+  "fraud_rate": 0.001290820448180152,
+  "flagged_rows": 16,
+  "transaction_types": {
+    "CASH_IN": 1399284,
+    "CASH_OUT": 2237500,
+    "DEBIT": 41432,
+    "PAYMENT": 2151495,
+    "TRANSFER": 532909
+  },
+  "raw_columns": [
+    "step",
+    "type",
+    "amount",
+    "nameOrig",
+    "oldbalanceOrg",
+    "newbalanceOrig",
+    "nameDest",
+    "oldbalanceDest",
+    "newbalanceDest",
+    "isFraud",
+    "isFlaggedFraud"
+  ],
+  "feature_columns": [
+    "amount",
+    "step",
+    "type"
+  ],
+  "source_file": "PS_20174392719_1491204439457_log.csv",
+  "source_size_bytes": 493534783,
+  "fraud_prevalence_percent": 0.12908204481801522
+}

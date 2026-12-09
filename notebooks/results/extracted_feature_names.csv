@@ -1,0 +1,8 @@
+feature
+numeric__amount
+numeric__step
+categorical__type_CASH_IN
+categorical__type_CASH_OUT
+categorical__type_DEBIT
+categorical__type_PAYMENT
+categorical__type_TRANSFER

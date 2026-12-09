@@ -76,6 +76,8 @@ tools/
 *.DOCX
 *.pdf
 *.PDF
+*.pptx
+*.PPTX
 
 # Generated report builder scripts
 docs/build_*.py
@@ -93,3 +95,7 @@ Thumbs.db
 *.tmp
 *.swp
 *~
+~$*
+tmp/
+.report-venv/
+docs/rendered_report_final/

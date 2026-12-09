@@ -50,6 +50,7 @@ cpp/                     C++17 fraud-rule engine and CTest target
 database/                PostgreSQL schema, routines, views, and seed data
 frontend/                React/Vite authenticated operations client
 ml/                      PaySim preprocessing, training, and inference engine
+notebooks/               Executed PaySim EDA, feature, model, and validation analysis
 tests/integration/       PostgreSQL integration smoke tests
 docs/                    Architecture, design, and implementation records
 .github/workflows/       Backend, database, C++, frontend, and ML workflows
@@ -231,6 +232,7 @@ ML source, temporal validation, and inference are covered independently.
 - [Database documentation](database/README.md)
 - [C++ engine documentation](cpp/README.md)
 - [ML engine documentation](ml/README.md)
+- [PaySim analysis notebooks and saved results](notebooks/README.md)
 
 ## Development principles
 

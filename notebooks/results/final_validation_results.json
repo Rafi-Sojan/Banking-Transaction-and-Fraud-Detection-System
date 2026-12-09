@@ -1,0 +1,54 @@
+{
+  "dataset": "PaySim",
+  "model": "paysim-baseline",
+  "version": "1.1.0",
+  "threshold_selected_on_validation": 0.49,
+  "minimum_validation_recall_target": 0.8,
+  "threshold_matches_saved_artifact": true,
+  "validation_selection_metrics": {
+    "threshold": 0.49,
+    "precision": 0.03465442376303344,
+    "recall": 0.8073453608247423,
+    "f1": 0.06645628364581399
+  },
+  "validation_rows": 228103,
+  "test_rows": 123580,
+  "test_metrics_at_selected_threshold": {
+    "threshold": 0.49,
+    "accuracy": 0.8725764686842531,
+    "precision": 0.07711696573246114,
+    "recall": 0.7769044740024184,
+    "f1": 0.14030681880220558,
+    "tn": 106548,
+    "fp": 15378,
+    "fn": 369,
+    "tp": 1285
+  },
+  "test_metrics_at_default_0_50": {
+    "threshold": 0.5,
+    "accuracy": 0.8850380320440201,
+    "precision": 0.08342735780181855,
+    "recall": 0.7599758162031439,
+    "f1": 0.1503498594581664,
+    "tn": 108116,
+    "fp": 13810,
+    "fn": 397,
+    "tp": 1257
+  },
+  "pr_auc": 0.16604760900294774,
+  "roc_auc": 0.8997353609195547,
+  "confusion_matrix_order": [
+    "legitimate",
+    "fraud"
+  ],
+  "confusion_matrix": [
+    [
+      106548,
+      15378
+    ],
+    [
+      369,
+      1285
+    ]
+  ]
+}

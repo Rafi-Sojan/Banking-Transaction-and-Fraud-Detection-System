@@ -1,0 +1,6 @@
+,missing_values,dtype
+step,0,int16
+type,0,category
+amount,0,float64
+isFraud,0,uint8
+isFlaggedFraud,0,uint8
